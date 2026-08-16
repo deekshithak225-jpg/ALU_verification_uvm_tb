@@ -9,11 +9,7 @@ virtual alu_if vif;
  function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
    if(!uvm_config_db#(virtual alu_if)::get(this,"","vif",vif))
-	`uvm_fatal(get_type_name(),"Obtaining Virtual Interface for Driver Failed")
- endfunction
-
- function void connect_phase(uvm_phase phase);
-	super.connect_phase(phase);
+	`uvm_fatal("NOVIF","Obtaining Virtual Interface for Driver Failed")
  endfunction
 
 task run_phase(uvm_phase phase);
